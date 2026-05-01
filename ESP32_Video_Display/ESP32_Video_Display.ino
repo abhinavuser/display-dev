@@ -51,7 +51,6 @@ void displayFrame(const uint8_t* frameData) {
     display.clearDisplay();
     
     // Draw the 1-bit row-major bitmap directly. 
-    // Adafruit_GFX handles the translation to the SSD1306 column-major buffer.
     display.drawBitmap(0, 0, frameData, FRAME_WIDTH, FRAME_HEIGHT, SSD1306_WHITE);
 
     display.display();
@@ -75,10 +74,9 @@ void setup() {
         while (1) { delay(1000); }
     }
 
-    // Lower contrast to prevent brownout crashes on bright frames, 
-    // but keep it high enough to actually see the screen.
-    display.ssd1306_command(0x81); // SSD1306_SETCONTRAST
-    display.ssd1306_command(0x40); // Moderate contrast (0x40)
+    // Limit contrast to prevent USB brownouts on bright frames
+    display.ssd1306_command(0x81); 
+    display.ssd1306_command(0x05);
 
     display.clearDisplay();
     display.setTextSize(1);
